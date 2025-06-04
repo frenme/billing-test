@@ -1,0 +1,14 @@
+*.log
+*.out
+.env
+vendor/
+dist/
+bin/
+.vscode/
+.idea/
+*.exe
+*.dll
+*.so
+*.dylib
+tmp/
+.DS_Store
