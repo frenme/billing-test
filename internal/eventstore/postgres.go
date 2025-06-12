@@ -4,11 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"time"
 
 	"billing-system/internal/domain"
 	"billing-system/pkg/types"
 
+	"github.com/google/uuid"
 	_ "github.com/lib/pq"
 )
 
@@ -126,7 +128,7 @@ func (s *PostgresEventStore) GetAllEvents(ctx context.Context, limit int, offset
 			return nil, err
 		}
 
-		aggregateID := types.AggregateID(types.NewAggregateID())
+		aggregateID := types.AggregateID(uuid.MustParse(aggregateIDStr))
 		event, err := s.deserializeEvent(aggregateID, eventType, eventData, version, timestamp)
 		if err != nil {
 			return nil, err
